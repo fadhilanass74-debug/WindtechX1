@@ -1,0 +1,191 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import CarteConcept from '../components/CarteConcept.astro';
+import AppelAction from '../components/AppelAction.astro';
+import LienWhatsApp from '../components/LienWhatsApp.astro';
+import { site } from '../data/site';
+
+const concepts = (await getCollection('concepts')).sort((a, b) => a.data.order - b.data.order);
+const enAvant = concepts.slice(0, 3);
+
+const expertises = [
+  { icon: 'code-2', titre: 'Architecture logicielle', detail: 'Python, Java, bases de données, déploiement' },
+  { icon: 'sigma', titre: 'Mathématiques appliquées', detail: 'Algorithmes et aide à la décision' },
+  { icon: 'graduation-cap', titre: site.school, detail: 'Licence génie logiciel' },
+  { icon: 'rocket', titre: 'Approche MVP', detail: 'Rapide, itératif, mesurable' },
+];
+
+const etapes = [
+  { n: 1, titre: 'Choix du concept', detail: 'Vous sélectionnez le produit le plus proche de votre activité.' },
+  { n: 2, titre: 'Audit et contrat', detail: 'Nous étudions votre fonctionnement réel avant de nous engager.' },
+  { n: 3, titre: 'Développement', detail: 'Nous codons, testons et déployons votre version finale.' },
+];
+---
+
+<Base
+  titre={site.name}
+  description="WindTech conçoit des logiciels sur mesure pour les PME et les particuliers à Douala, à partir d'un catalogue de 10 concepts MVP."
+>
+  <!-- Hero -->
+  <section class="relative overflow-hidden px-5 pb-24 pt-16 md:pt-24">
+    <div class="halo -left-32 -top-40 h-[520px] w-[520px]" aria-hidden="true"></div>
+    <div class="halo right-0 top-32 h-[420px] w-[420px]" aria-hidden="true"></div>
+
+    <div class="relative z-10 mx-auto max-w-4xl text-center">
+      <p class="puce apparaitre mb-8">
+        <Icon name="sparkles" class="h-4 w-4" />
+        {site.tagline}
+      </p>
+
+      <h1
+        class="apparaitre mb-6 text-4xl font-extrabold leading-[1.08] tracking-tight text-ink sm:text-5xl md:text-6xl lg:text-7xl"
+      >
+        Nous propulsons votre entreprise<br class="hidden sm:block" />
+        vers <span class="texte-degrade">l'ère du numérique</span>
+      </h1>
+
+      <p class="apparaitre mx-auto mb-10 max-w-2xl text-base leading-relaxed text-ink-muted sm:text-lg">
+        Découvrez notre catalogue de <span class="font-semibold text-ink">10 concepts MVP</span>.
+        Choisissez votre base, nous concevons votre produit final sur mesure.
+      </p>
+
+      <div class="apparaitre flex flex-col items-center justify-center gap-3 sm:flex-row">
+        <a href="/concepts" class="btn btn-primaire w-full px-7 py-4 sm:w-auto">
+          <Icon name="layout-grid" class="h-5 w-5" />
+          Explorer le catalogue
+        </a>
+        <a href="/assistant" class="btn btn-fantome w-full px-7 py-4 sm:w-auto">
+          <Icon name="sparkles" class="h-5 w-5" />
+          Demander à l'assistant
+        </a>
+      </div>
+
+      <dl class="reveler mx-auto mt-20 grid max-w-2xl grid-cols-3 gap-4">
+        <div class="text-center">
+          <dd class="text-3xl font-extrabold text-ink md:text-4xl">10</dd>
+          <dt class="mt-1 text-xs text-ink-muted md:text-sm">Concepts MVP</dt>
+        </div>
+        <div class="border-x border-hairline text-center">
+          <dd class="text-3xl font-extrabold text-ink md:text-4xl">100%</dd>
+          <dt class="mt-1 text-xs text-ink-muted md:text-sm">Sur mesure</dt>
+        </div>
+        <div class="text-center">
+          <dd class="text-3xl font-extrabold text-ink md:text-4xl">Douala</dd>
+          <dt class="mt-1 text-xs text-ink-muted md:text-sm">Basés ici, pour vous</dt>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- Qui sommes-nous -->
+  <section class="border-t border-hairline px-5 py-20" aria-labelledby="qui-sommes-nous">
+    <div class="mx-auto grid max-w-6xl items-center gap-12 md:grid-cols-2">
+      <div class="reveler">
+        <p class="text-sm font-semibold uppercase tracking-widest text-brand-600 dark:text-brand-400">
+          Qui sommes-nous
+        </p>
+        <h2
+          id="qui-sommes-nous"
+          class="mb-6 mt-3 text-3xl font-extrabold tracking-tight text-ink md:text-4xl"
+        >
+          Une équipe jeune, technique et ambitieuse
+        </h2>
+        <p class="mb-4 leading-relaxed text-ink-muted">
+          WindTech est porté par <span class="font-semibold text-ink">{site.founders[0]}</span> et
+          <span class="font-semibold text-ink">{site.founders[1]}</span>, étudiants en licence de
+          génie logiciel à l'{site.school}.
+        </p>
+        <p class="mb-8 leading-relaxed text-ink-muted">
+          Nous combinons architecture logicielle et mathématiques appliquées pour concevoir des
+          algorithmes robustes et des outils d'aide à la décision précis.
+        </p>
+        <a
+          href="/equipe"
+          class="inline-flex items-center gap-2 font-semibold text-brand-600 hover:gap-3 dark:text-brand-400"
+          style="transition:gap .2s ease"
+        >
+          Découvrir l'équipe
+          <Icon name="arrow-right" class="h-4 w-4" />
+        </a>
+      </div>
+
+      <ul class="reveler grid grid-cols-2 gap-4">
+        {expertises.map((e, i) => (
+          <li
+            class:list={['carte flotter p-6', i === 1 && 'mt-8', i === 2 && '-mt-4', i === 3 && 'mt-4']}
+            style={`animation-delay:${i * 0.55}s`}
+          >
+            <Icon name={e.icon} class="mb-3 h-7 w-7 text-brand-600 dark:text-brand-400" />
+            <p class="font-semibold text-ink">{e.titre}</p>
+            <p class="mt-1 text-sm text-ink-muted">{e.detail}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- Aperçu du catalogue -->
+  <section class="border-t border-hairline px-5 py-20" aria-labelledby="apercu">
+    <div class="mx-auto max-w-6xl">
+      <div class="reveler mx-auto mb-14 max-w-2xl text-center">
+        <p class="text-sm font-semibold uppercase tracking-widest text-brand-600 dark:text-brand-400">
+          Notre catalogue
+        </p>
+        <h2 id="apercu" class="mb-4 mt-3 text-3xl font-extrabold tracking-tight text-ink md:text-4xl">
+          10 concepts prêts à devenir votre solution
+        </h2>
+        <p class="text-ink-muted">Un aperçu de nos modèles les plus demandés.</p>
+      </div>
+
+      <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {enAvant.map((c) => <CarteConcept concept={c} />)}
+      </div>
+
+      <div class="mt-12 text-center">
+        <a href="/concepts" class="btn btn-primaire px-7 py-4">
+          Voir les 10 concepts
+          <Icon name="arrow-right" class="h-5 w-5" />
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Méthode -->
+  <section class="border-t border-hairline px-5 py-20" aria-labelledby="methode">
+    <div class="mx-auto max-w-5xl text-center">
+      <p class="reveler text-sm font-semibold uppercase tracking-widest text-brand-600 dark:text-brand-400">
+        Notre méthode
+      </p>
+      <h2 id="methode" class="reveler mb-14 mt-3 text-3xl font-extrabold tracking-tight text-ink md:text-4xl">
+        Du concept à votre logiciel, en 3 temps
+      </h2>
+      <ol class="grid gap-6 text-left md:grid-cols-3">
+        {etapes.map((e) => (
+          <li class="reveler carte p-8">
+            <span
+              class="mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-brand-600/10 text-lg font-bold text-brand-600 dark:text-brand-400"
+            >
+              {e.n}
+            </span>
+            <h3 class="mb-2 font-bold text-ink">{e.titre}</h3>
+            <p class="text-sm leading-relaxed text-ink-muted">{e.detail}</p>
+          </li>
+        ))}
+      </ol>
+      <div class="mt-10">
+        <a href="/processus" class="btn btn-fantome px-6 py-3 text-sm">
+          Voir le processus détaillé
+          <Icon name="arrow-right" class="h-4 w-4" />
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <AppelAction
+    titre="Prêt à digitaliser votre activité ?"
+    texte="Échangeons sur WhatsApp pour trouver le concept qui correspond à votre besoin."
+    message="Bonjour WindTech, je souhaite digitaliser mon activité. Pouvons-nous en discuter ?"
+  />
+</Base>

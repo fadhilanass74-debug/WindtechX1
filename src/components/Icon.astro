@@ -1,0 +1,46 @@
+---
+/**
+ * Inline une icône lucide au moment du build.
+ * Aucun JavaScript, aucune requête réseau, seulement les icônes réellement utilisées.
+ */
+const modules = import.meta.glob('/node_modules/lucide-static/icons/*.svg', {
+  query: '?raw',
+  import: 'default',
+});
+
+interface Props {
+  name: string;
+  class?: string;
+  /** À renseigner uniquement si l'icône porte du sens à elle seule. */
+  label?: string;
+}
+
+const { name, class: className = 'w-5 h-5', label } = Astro.props;
+
+const key = `/node_modules/lucide-static/icons/${name}.svg`;
+const load = modules[key];
+
+if (!load) {
+  throw new Error(
+    `Icône lucide inconnue : "${name}". Les noms valides sont ceux de node_modules/lucide-static/icons/.`
+  );
+}
+
+const raw = (await load()) as string;
+const inner = raw.slice(raw.indexOf('>', raw.indexOf('<svg')) + 1, raw.lastIndexOf('</svg>')).trim();
+---
+
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  class={className}
+  role={label ? 'img' : undefined}
+  aria-label={label}
+  aria-hidden={label ? undefined : 'true'}
+  set:html={inner}
+/>

@@ -1,0 +1,293 @@
+@import "tailwindcss";
+
+/* Le thème sombre s'active par une classe sur <html>, posée avant le premier
+   rendu par le script anti-scintillement du layout. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* --------------------------------------------------------------------------
+   Palette de marque, relevée directement sur le monogramme WX.
+   Ces valeurs ne changent pas d'un thème à l'autre : c'est l'identité.
+   -------------------------------------------------------------------------- */
+:root {
+  --brand-950: #051f73;
+  --brand-900: #092e87;
+  --brand-800: #0a3eab;
+  --brand-700: #0846c8;
+  --brand-600: #084ee4;
+  --brand-500: #1668ef;
+  --brand-400: #2096f8;
+  --brand-300: #63b4fa;
+  --brand-200: #a8d4fc;
+  --brand-100: #dbeeff;
+  --brand-50: #f0f7ff;
+
+  --accent-600: #7c3aed;
+  --accent-400: #a78bfa;
+  --vert: #16a34a;
+
+  /* ---- Thème clair : valeurs par défaut ---- */
+  --surface: #ffffff;
+  --surface-raised: #f6f8fb;
+  --card: #ffffff;
+  --hairline: #e3e8ef;
+  --ink: #0b1220;
+  --ink-soft: #3d4859;
+  --ink-muted: #6b7686;
+  --ombre: 0 1px 2px rgb(11 18 32 / 0.04), 0 8px 24px -12px rgb(11 18 32 / 0.12);
+  --ombre-forte: 0 2px 4px rgb(11 18 32 / 0.06), 0 16px 40px -16px rgb(8 78 228 / 0.28);
+  --lueur: 0.10;
+}
+
+.dark {
+  --surface: #08090c;
+  --surface-raised: #101218;
+  --card: #14161d;
+  --hairline: #242833;
+  --ink: #f7f8fa;
+  --ink-soft: #c3c9d4;
+  --ink-muted: #8b94a5;
+  --ombre: 0 1px 2px rgb(0 0 0 / 0.4), 0 8px 24px -12px rgb(0 0 0 / 0.6);
+  --ombre-forte: 0 2px 4px rgb(0 0 0 / 0.5), 0 16px 40px -16px rgb(8 78 228 / 0.45);
+  --lueur: 0.22;
+}
+
+/* --------------------------------------------------------------------------
+   Exposition en utilitaires Tailwind.
+   `bg-surface`, `text-ink`, `border-hairline` fonctionnent nativement et
+   suivent le thème sans qu'aucun composant n'ait à écrire de variante `dark:`.
+   -------------------------------------------------------------------------- */
+@theme inline {
+  --color-surface: var(--surface);
+  --color-surface-raised: var(--surface-raised);
+  --color-card: var(--card);
+  --color-hairline: var(--hairline);
+
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-ink-muted: var(--ink-muted);
+
+  --color-brand-50: var(--brand-50);
+  --color-brand-100: var(--brand-100);
+  --color-brand-200: var(--brand-200);
+  --color-brand-300: var(--brand-300);
+  --color-brand-400: var(--brand-400);
+  --color-brand-500: var(--brand-500);
+  --color-brand-600: var(--brand-600);
+  --color-brand-700: var(--brand-700);
+  --color-brand-800: var(--brand-800);
+  --color-brand-900: var(--brand-900);
+  --color-brand-950: var(--brand-950);
+
+  --color-accent-400: var(--accent-400);
+  --color-accent-600: var(--accent-600);
+  --color-vert: var(--vert);
+
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, -apple-system, sans-serif;
+
+  --shadow-douce: var(--ombre);
+  --shadow-forte: var(--ombre-forte);
+}
+
+/* --------------------------------------------------------------------------
+   Base
+   -------------------------------------------------------------------------- */
+html {
+  scroll-behavior: smooth;
+  background-color: var(--surface);
+  color-scheme: light;
+}
+.dark html,
+html.dark {
+  color-scheme: dark;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+/* Le basculement de thème ne doit pas clignoter, mais ne doit pas non plus
+   traîner : transition courte, et seulement sur les surfaces. */
+body,
+header,
+footer,
+.transition-theme {
+  transition: background-color 0.22s ease, border-color 0.22s ease, color 0.22s ease;
+}
+
+:focus-visible {
+  outline: 2px solid var(--brand-600);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+::selection {
+  background: var(--brand-600);
+  color: #fff;
+}
+
+/* --------------------------------------------------------------------------
+   Composants
+   -------------------------------------------------------------------------- */
+@layer components {
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 0.75rem;
+    font-weight: 600;
+    line-height: 1;
+    transition: transform 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease,
+      border-color 0.18s ease, color 0.18s ease;
+  }
+  .btn:active { transform: translateY(1px); }
+
+  .btn-primaire {
+    background-image: linear-gradient(135deg, var(--brand-700), var(--brand-500));
+    color: #fff;
+    box-shadow: 0 6px 20px -8px color-mix(in oklab, var(--brand-600) 70%, transparent);
+  }
+  .btn-primaire:hover {
+    box-shadow: 0 12px 28px -10px color-mix(in oklab, var(--brand-600) 85%, transparent);
+    transform: translateY(-2px);
+  }
+
+  .btn-whatsapp { background-color: var(--vert); color: #fff; }
+  .btn-whatsapp:hover { filter: brightness(1.08); transform: translateY(-2px); }
+
+  .btn-fantome {
+    border: 1px solid var(--hairline);
+    background-color: var(--card);
+    color: var(--ink);
+  }
+  .btn-fantome:hover {
+    border-color: color-mix(in oklab, var(--brand-500) 45%, transparent);
+    color: var(--brand-600);
+  }
+  .dark .btn-fantome:hover { color: var(--brand-400); }
+
+  .carte {
+    background-color: var(--card);
+    border: 1px solid var(--hairline);
+    border-radius: 1rem;
+    box-shadow: var(--ombre);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  }
+  .carte-interactive:hover {
+    transform: translateY(-4px);
+    border-color: color-mix(in oklab, var(--brand-500) 40%, transparent);
+    box-shadow: var(--ombre-forte);
+  }
+
+  .texte-degrade {
+    background-image: linear-gradient(100deg, var(--brand-800), var(--brand-500) 55%, var(--brand-400));
+    background-clip: text;
+    color: transparent;
+  }
+  .dark .texte-degrade {
+    background-image: linear-gradient(100deg, #ffffff, var(--brand-300) 55%, var(--brand-400));
+  }
+
+  .halo {
+    position: absolute;
+    border-radius: 9999px;
+    filter: blur(110px);
+    opacity: var(--lueur);
+    pointer-events: none;
+    z-index: 0;
+    background-color: var(--brand-600);
+  }
+
+  .puce {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.4rem 0.9rem;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    border: 1px solid color-mix(in oklab, var(--brand-500) 30%, transparent);
+    background-color: color-mix(in oklab, var(--brand-500) 9%, transparent);
+    color: var(--brand-700);
+  }
+  .dark .puce { color: var(--brand-300); }
+
+  .lien-nav { position: relative; transition: color 0.18s ease; }
+  .lien-nav:hover { color: var(--brand-600); }
+  .dark .lien-nav:hover { color: var(--brand-400); }
+  .lien-nav[aria-current="page"] { color: var(--brand-600); }
+  .dark .lien-nav[aria-current="page"] { color: var(--brand-400); }
+  .lien-nav[aria-current="page"]::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    bottom: -7px;
+    height: 2px;
+    border-radius: 2px;
+    background-image: linear-gradient(90deg, var(--brand-600), transparent);
+  }
+
+  .prose-wt :where(h2) {
+    color: var(--ink); font-size: 1.5rem; font-weight: 700;
+    margin-top: 2.5rem; margin-bottom: 0.75rem; letter-spacing: -0.01em;
+  }
+  .prose-wt :where(h3) {
+    color: var(--ink); font-size: 1.125rem; font-weight: 600;
+    margin-top: 1.75rem; margin-bottom: 0.5rem;
+  }
+  .prose-wt :where(p) { margin-bottom: 1rem; line-height: 1.75; }
+  .prose-wt :where(ul) {
+    margin-bottom: 1rem; padding-inline-start: 1.25rem;
+    list-style: disc; display: flex; flex-direction: column; gap: 0.5rem;
+  }
+  .prose-wt :where(strong) { color: var(--ink); font-weight: 600; }
+  .prose-wt :where(a) { color: var(--brand-600); text-decoration: underline; }
+  .dark .prose-wt :where(a) { color: var(--brand-400); }
+}
+
+/* --------------------------------------------------------------------------
+   Animations
+   Révélation au défilement sans JavaScript, via les animations pilotées par le
+   défilement. Les navigateurs qui ne les gèrent pas affichent simplement le
+   contenu, sans dégradation de mise en page.
+   -------------------------------------------------------------------------- */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveler {
+      animation: reveler-entree linear both;
+      animation-timeline: view();
+      animation-range: entry 4% cover 20%;
+    }
+    @keyframes reveler-entree {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: none; }
+    }
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .flotter { animation: flottement 7s ease-in-out infinite; }
+  @keyframes flottement {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+
+  .apparaitre { animation: apparition 0.5s ease-out both; }
+  @keyframes apparition {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: none; }
+  }
+}
+
+/* Indicateur de frappe de l'assistant */
+.point-frappe {
+  width: 6px; height: 6px; border-radius: 9999px;
+  background-color: var(--ink-muted);
+  animation: pulsation 1.2s ease-in-out infinite;
+}
+@keyframes pulsation {
+  0%, 60%, 100% { opacity: 0.25; transform: translateY(0); }
+  30% { opacity: 1; transform: translateY(-3px); }
+}
+
+.defilement-fin { scrollbar-width: thin; scrollbar-color: var(--hairline) transparent; }

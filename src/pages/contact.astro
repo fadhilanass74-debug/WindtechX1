@@ -1,0 +1,183 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import LienWhatsApp from '../components/LienWhatsApp.astro';
+import { site, waLink } from '../data/site';
+
+const concepts = (await getCollection('concepts')).sort((a, b) => a.data.order - b.data.order);
+const champ =
+  'w-full rounded-xl border border-hairline bg-surface px-4 py-3 text-sm text-ink placeholder:text-ink-muted focus:border-brand-500/50 focus:outline-none transition-theme';
+---
+
+<Base
+  titre="Contact"
+  description="Contactez WindTech à Douala : décrivez votre activité et le concept qui vous intéresse, nous revenons vers vous sur WhatsApp."
+>
+  <section class="relative overflow-hidden px-5 pb-10 pt-16">
+    <div class="halo -top-36 left-1/2 h-[400px] w-[460px] -translate-x-1/2" aria-hidden="true"></div>
+    <div class="relative z-10 mx-auto max-w-3xl text-center">
+      <h1 class="apparaitre mb-4 text-3xl font-extrabold tracking-tight text-ink md:text-5xl">
+        Parlons de <span class="texte-degrade">votre projet</span>
+      </h1>
+      <p class="apparaitre leading-relaxed text-ink-muted">
+        Nous enregistrons votre demande, puis la conversation WhatsApp s'ouvre avec votre message
+        déjà rédigé.
+      </p>
+    </div>
+  </section>
+
+  <section class="px-5 pb-24">
+    <div class="mx-auto grid max-w-3xl items-start gap-8 md:grid-cols-[1fr_auto]">
+      <form id="formulaire-contact" method="post" action="/api/lead" class="carte space-y-5 p-6 md:p-8">
+        <div>
+          <label for="name" class="mb-2 block text-sm font-medium text-ink">
+            Votre nom <span class="text-red-500" aria-hidden="true">*</span>
+          </label>
+          <input type="text" id="name" name="name" required autocomplete="name"
+                 placeholder="Ex : Jean Mballa" class={champ} />
+        </div>
+
+        <div>
+          <label for="phone" class="mb-2 block text-sm font-medium text-ink">
+            Votre numéro WhatsApp <span class="text-red-500" aria-hidden="true">*</span>
+          </label>
+          <input type="tel" id="phone" name="phone" required autocomplete="tel" inputmode="tel"
+                 placeholder="Ex : 6 71 02 78 66" class={champ} />
+          <p class="mt-2 text-xs text-ink-muted">Pour vous rappeler si la conversation se coupe.</p>
+        </div>
+
+        <div>
+          <label for="activity" class="mb-2 block text-sm font-medium text-ink">Votre activité</label>
+          <input type="text" id="activity" name="activity"
+                 placeholder="Ex : boutique d'électronique, restaurant, école" class={champ} />
+        </div>
+
+        <div>
+          <label for="concept" class="mb-2 block text-sm font-medium text-ink">Concept qui vous intéresse</label>
+          <select id="concept" name="concept" class={champ}>
+            <option value="">Je ne sais pas encore</option>
+            {concepts.map((c) => (
+              <option value={c.data.name}>{c.data.name} — {c.data.title}</option>
+            ))}
+          </select>
+        </div>
+
+        <div>
+          <label for="message" class="mb-2 block text-sm font-medium text-ink">Votre besoin</label>
+          <textarea id="message" name="message" rows="4"
+                    placeholder="Décrivez brièvement comment vous fonctionnez aujourd'hui." class={champ}></textarea>
+        </div>
+
+        {/* Piège à robots : invisible pour les humains, rempli par les scripts. */}
+        <div class="absolute -m-px h-px w-px overflow-hidden" aria-hidden="true">
+          <label for="website">Ne pas remplir</label>
+          <input type="text" id="website" name="website" tabindex="-1" autocomplete="off" />
+        </div>
+
+        <button type="submit" class="btn btn-whatsapp w-full px-6 py-4">
+          <Icon name="message-circle" class="h-5 w-5" />
+          Envoyer et ouvrir WhatsApp
+        </button>
+
+        <p id="etat-formulaire" role="status" aria-live="polite"
+           class="min-h-[1rem] text-center text-xs text-ink-muted"></p>
+      </form>
+
+      <aside class="carte space-y-5 p-6 md:w-64">
+        <div>
+          <p class="mb-3 font-semibold text-ink">Directement</p>
+          <LienWhatsApp message="Bonjour WindTech, je souhaite vous contacter."
+                        class="btn btn-whatsapp w-full px-4 py-3 text-sm">
+            WhatsApp
+          </LienWhatsApp>
+        </div>
+        <div>
+          <p class="mb-3 font-semibold text-ink">Ou par l'assistant</p>
+          <a href="/assistant" class="btn btn-fantome w-full px-4 py-3 text-sm">
+            <Icon name="sparkles" class="h-4 w-4" />
+            Poser une question
+          </a>
+        </div>
+        <ul class="space-y-3 border-t border-hairline pt-5 text-sm text-ink-muted">
+          <li class="flex items-center gap-2">
+            <Icon name="map-pin" class="h-4 w-4 shrink-0" />{site.city}
+          </li>
+          <li>
+            <a href={`tel:+${site.whatsappNumber}`} class="lien-nav flex items-center gap-2">
+              <Icon name="phone" class="h-4 w-4 shrink-0" />{site.phoneDisplay}
+            </a>
+          </li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+</Base>
+
+<script is:inline define:vars={{ waBase: waLink('') }}>
+  (() => {
+    const form = document.getElementById('formulaire-contact');
+    const etat = document.getElementById('etat-formulaire');
+    if (!form || !etat) return;
+    const FILE = 'windtech:leads-en-attente';
+
+    const construireMessage = (d) => {
+      let t = `Bonjour WindTech, je suis ${d.name || 'un visiteur'}.`;
+      if (d.activity) t += ` Mon activité : ${d.activity}.`;
+      if (d.concept) t += ` Le concept qui m'intéresse : ${d.concept}.`;
+      if (d.message) t += ` ${d.message}`;
+      return t;
+    };
+
+    const envoyer = (charge) =>
+      fetch(form.action, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(charge),
+        keepalive: true,
+      });
+
+    // Rejoue les demandes qui n'étaient pas parties lors d'une visite précédente.
+    (async () => {
+      let file;
+      try { file = JSON.parse(localStorage.getItem(FILE) || '[]'); } catch { return; }
+      if (!file.length) return;
+      const restants = [];
+      for (const item of file) {
+        try { const r = await envoyer(item); if (!r.ok) restants.push(item); }
+        catch { restants.push(item); }
+      }
+      try { localStorage.setItem(FILE, JSON.stringify(restants)); } catch {}
+    })();
+
+    const voulu = new URLSearchParams(location.search).get('concept');
+    if (voulu) {
+      const select = form.elements.namedItem('concept');
+      if (select && Array.from(select.options).some((o) => o.value === voulu)) select.value = voulu;
+    }
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const d = Object.fromEntries(new FormData(form).entries());
+      if (d.website) return;
+
+      const charge = { ...d, submittedAt: new Date().toISOString(), page: location.pathname };
+      etat.textContent = 'Enregistrement…';
+
+      try {
+        const r = await envoyer(charge);
+        if (!r.ok) throw new Error(String(r.status));
+      } catch {
+        // La demande n'est jamais perdue : elle repart au prochain chargement.
+        try {
+          const f = JSON.parse(localStorage.getItem(FILE) || '[]');
+          f.push(charge);
+          localStorage.setItem(FILE, JSON.stringify(f));
+        } catch {}
+      }
+
+      etat.textContent = 'Ouverture de WhatsApp…';
+      location.href = waBase + encodeURIComponent(construireMessage(d));
+    });
+  })();
+</script>

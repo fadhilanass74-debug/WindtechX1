@@ -1,0 +1,293 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import LienWhatsApp from '../components/LienWhatsApp.astro';
+
+const concepts = (await getCollection('concepts')).sort((a, b) => a.data.order - b.data.order);
+
+const suggestions = [
+  "Je tiens une quincaillerie et je perds du stock chaque mois.",
+  "Quel concept pour un salon de coiffure avec beaucoup d'annulations ?",
+  "Comment fonctionne votre processus, du premier contact à la livraison ?",
+  "Quelle différence entre WindStock et WindPay ?",
+];
+---
+
+<Base
+  titre="Assistant IA"
+  description="Décrivez votre activité à l'assistant WindTech : il vous oriente vers le concept adapté et répond à vos questions."
+>
+  <section class="relative overflow-hidden px-5 pb-8 pt-14">
+    <div class="halo -top-40 left-1/2 h-[420px] w-[520px] -translate-x-1/2" aria-hidden="true"></div>
+
+    <div class="relative z-10 mx-auto max-w-3xl text-center">
+      <p class="puce apparaitre mb-6">
+        <Icon name="sparkles" class="h-4 w-4" />
+        Assistant WindTech
+      </p>
+      <h1 class="apparaitre mb-4 text-3xl font-extrabold tracking-tight text-ink md:text-5xl">
+        Décrivez votre activité,<br class="hidden sm:block" />
+        <span class="texte-degrade">on vous oriente</span>
+      </h1>
+      <p class="apparaitre mx-auto max-w-xl leading-relaxed text-ink-muted">
+        Il connaît nos dix concepts et le fonctionnement du collectif. Posez-lui une question
+        précise sur votre métier, ou discutez librement.
+      </p>
+    </div>
+  </section>
+
+  <section class="px-5 pb-20">
+    <div class="mx-auto max-w-3xl">
+      <div class="carte flex h-[min(70vh,620px)] flex-col overflow-hidden">
+        <!-- Bandeau -->
+        <div class="flex items-center justify-between gap-3 border-b border-hairline px-5 py-3.5">
+          <div class="flex items-center gap-2.5">
+            <span
+              class="flex h-8 w-8 items-center justify-center rounded-lg bg-brand-600/10 text-brand-600 dark:text-brand-400"
+            >
+              <Icon name="bot" class="h-[18px] w-[18px]" />
+            </span>
+            <div>
+              <p class="text-sm font-semibold text-ink">Assistant WindTech</p>
+              <p class="text-xs text-ink-muted">Conseil et questions libres</p>
+            </div>
+          </div>
+          <button
+            type="button"
+            id="reinitialiser"
+            class="btn btn-fantome px-3 py-2 text-xs"
+            title="Effacer la conversation"
+          >
+            <Icon name="refresh-cw" class="h-3.5 w-3.5" />
+            <span class="hidden sm:inline">Recommencer</span>
+          </button>
+        </div>
+
+        <!-- Fil de discussion -->
+        <div
+          id="fil"
+          class="defilement-fin flex-1 space-y-4 overflow-y-auto px-5 py-5"
+          role="log"
+          aria-live="polite"
+          aria-label="Conversation avec l'assistant"
+        >
+          <div class="flex gap-3" data-role="assistant">
+            <span
+              class="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-brand-600/10 text-brand-600 dark:text-brand-400"
+            >
+              <Icon name="bot" class="h-4 w-4" />
+            </span>
+            <div class="rounded-2xl rounded-tl-sm bg-surface-raised px-4 py-3 text-sm leading-relaxed">
+              Bonjour. Dites-moi ce que vous faites et ce qui vous fait perdre du temps
+              aujourd'hui — je vous dirai lequel de nos concepts s'en rapproche, ou si aucun ne
+              convient.
+            </div>
+          </div>
+        </div>
+
+        <!-- Suggestions de départ -->
+        <div id="suggestions" class="flex flex-wrap gap-2 border-t border-hairline px-5 py-3">
+          {suggestions.map((s) => (
+            <button
+              type="button"
+              class="suggestion rounded-full border border-hairline px-3.5 py-1.5 text-left text-xs text-ink-muted transition-colors hover:border-brand-500/45 hover:text-brand-600 dark:hover:text-brand-400"
+              data-texte={s}
+            >
+              {s}
+            </button>
+          ))}
+        </div>
+
+        <!-- Saisie -->
+        <form id="formulaire-chat" class="border-t border-hairline p-3">
+          <div class="flex items-end gap-2">
+            <label for="saisie" class="sr-only">Votre message</label>
+            <textarea
+              id="saisie"
+              name="message"
+              rows="1"
+              required
+              maxlength="4000"
+              placeholder="Décrivez votre activité, ou posez une question…"
+              class="defilement-fin max-h-32 min-h-[44px] flex-1 resize-none rounded-xl border border-hairline bg-surface px-4 py-3 text-sm text-ink placeholder:text-ink-muted focus:border-brand-500/50 focus:outline-none"
+            ></textarea>
+            <button
+              type="submit"
+              id="envoyer"
+              class="btn btn-primaire h-11 w-11 shrink-0 !p-0"
+              aria-label="Envoyer le message"
+            >
+              <Icon name="send" class="h-[18px] w-[18px]" />
+            </button>
+          </div>
+          <p id="erreur-chat" role="alert" class="mt-2 hidden px-1 text-xs text-red-500"></p>
+        </form>
+      </div>
+
+      <p class="mt-4 px-1 text-center text-xs leading-relaxed text-ink-muted">
+        L'assistant peut se tromper. Il ne fixe ni prix, ni délai, ni périmètre : ces éléments sont
+        arrêtés après audit et signature du contrat.
+      </p>
+
+      <div class="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
+        <a href="/concepts" class="btn btn-fantome px-6 py-3 text-sm">
+          <Icon name="layout-grid" class="h-4 w-4" />
+          Parcourir les {concepts.length} concepts
+        </a>
+        <LienWhatsApp
+          message="Bonjour WindTech, j'ai échangé avec votre assistant et je souhaite parler à quelqu'un."
+          class="btn btn-whatsapp px-6 py-3 text-sm"
+        >
+          Parler à une personne
+        </LienWhatsApp>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  const fil = document.getElementById('fil')!;
+  const formulaire = document.getElementById('formulaire-chat') as HTMLFormElement;
+  const saisie = document.getElementById('saisie') as HTMLTextAreaElement;
+  const envoyer = document.getElementById('envoyer') as HTMLButtonElement;
+  const erreur = document.getElementById('erreur-chat')!;
+  const suggestions = document.getElementById('suggestions')!;
+  const reinitialiser = document.getElementById('reinitialiser')!;
+
+  type Message = { role: 'user' | 'assistant'; content: string };
+  let historique: Message[] = [];
+  let enCours = false;
+
+  const ICONE_BOT = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4" aria-hidden="true"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2M20 14h2M15 13v2M9 13v2"/></svg>`;
+
+  /** Le contenu du modèle est inséré comme texte, jamais comme HTML. */
+  function ajouterMessage(role: 'user' | 'assistant', texte: string): HTMLElement {
+    const ligne = document.createElement('div');
+    ligne.dataset.role = role;
+
+    if (role === 'user') {
+      ligne.className = 'flex justify-end';
+      const bulle = document.createElement('div');
+      bulle.className =
+        'max-w-[85%] rounded-2xl rounded-tr-sm bg-brand-600 px-4 py-3 text-sm leading-relaxed text-white';
+      bulle.textContent = texte;
+      ligne.append(bulle);
+    } else {
+      ligne.className = 'flex gap-3';
+      const avatar = document.createElement('span');
+      avatar.className =
+        'mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-brand-600/10 text-brand-600 dark:text-brand-400';
+      avatar.innerHTML = ICONE_BOT;
+      const bulle = document.createElement('div');
+      bulle.className =
+        'max-w-[85%] whitespace-pre-wrap rounded-2xl rounded-tl-sm bg-surface-raised px-4 py-3 text-sm leading-relaxed';
+      bulle.textContent = texte;
+      ligne.append(avatar, bulle);
+    }
+
+    fil.append(ligne);
+    fil.scrollTop = fil.scrollHeight;
+    return ligne;
+  }
+
+  function afficherFrappe(): HTMLElement {
+    const ligne = document.createElement('div');
+    ligne.className = 'flex gap-3';
+    ligne.dataset.frappe = 'true';
+    ligne.innerHTML = `
+      <span class="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-brand-600/10 text-brand-600 dark:text-brand-400">${ICONE_BOT}</span>
+      <div class="flex items-center gap-1.5 rounded-2xl rounded-tl-sm bg-surface-raised px-4 py-4">
+        <span class="point-frappe"></span>
+        <span class="point-frappe" style="animation-delay:.18s"></span>
+        <span class="point-frappe" style="animation-delay:.36s"></span>
+      </div>`;
+    fil.append(ligne);
+    fil.scrollTop = fil.scrollHeight;
+    return ligne;
+  }
+
+  function verrouiller(actif: boolean) {
+    enCours = actif;
+    envoyer.disabled = actif;
+    saisie.disabled = actif;
+    envoyer.classList.toggle('opacity-50', actif);
+  }
+
+  async function envoyerMessage(texte: string) {
+    if (enCours || !texte.trim()) return;
+    erreur.classList.add('hidden');
+    suggestions.classList.add('hidden');
+
+    ajouterMessage('user', texte);
+    historique.push({ role: 'user', content: texte });
+    saisie.value = '';
+    saisie.style.height = 'auto';
+    verrouiller(true);
+
+    const frappe = afficherFrappe();
+
+    try {
+      const reponse = await fetch('/api/chat', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ messages: historique }),
+      });
+      const donnees = await reponse.json();
+      frappe.remove();
+
+      if (!reponse.ok) {
+        erreur.textContent = donnees?.erreur || "L'assistant n'a pas pu répondre.";
+        erreur.classList.remove('hidden');
+        // Le message reste dans l'historique local mais on retire le dernier
+        // tour pour que réessayer ne duplique pas la question.
+        historique.pop();
+        return;
+      }
+
+      ajouterMessage('assistant', donnees.reponse);
+      historique.push({ role: 'assistant', content: donnees.reponse });
+    } catch {
+      frappe.remove();
+      historique.pop();
+      erreur.textContent = 'Connexion interrompue. Vérifiez votre réseau et réessayez.';
+      erreur.classList.remove('hidden');
+    } finally {
+      verrouiller(false);
+      saisie.focus();
+    }
+  }
+
+  formulaire.addEventListener('submit', (e) => {
+    e.preventDefault();
+    envoyerMessage(saisie.value);
+  });
+
+  // Entrée envoie, Maj+Entrée passe à la ligne.
+  saisie.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && !e.shiftKey) {
+      e.preventDefault();
+      envoyerMessage(saisie.value);
+    }
+  });
+
+  saisie.addEventListener('input', () => {
+    saisie.style.height = 'auto';
+    saisie.style.height = Math.min(saisie.scrollHeight, 128) + 'px';
+  });
+
+  suggestions.addEventListener('click', (e) => {
+    const cible = (e.target as HTMLElement).closest<HTMLElement>('.suggestion');
+    if (cible?.dataset.texte) envoyerMessage(cible.dataset.texte);
+  });
+
+  reinitialiser.addEventListener('click', () => {
+    historique = [];
+    fil.querySelectorAll('[data-role]').forEach((n, i) => {
+      if (i > 0) n.remove();
+    });
+    suggestions.classList.remove('hidden');
+    erreur.classList.add('hidden');
+    saisie.focus();
+  });
+</script>

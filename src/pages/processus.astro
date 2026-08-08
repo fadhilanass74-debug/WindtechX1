@@ -1,0 +1,121 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import LienWhatsApp from '../components/LienWhatsApp.astro';
+
+const etapes = [
+  {
+    n: 1,
+    titre: 'Choix du concept',
+    duree: 'Immédiat',
+    texte: "Vous parcourez le catalogue et retenez le concept le plus proche de votre activité. Rien n'est figé : nous pouvons combiner plusieurs concepts ou partir d'un besoin qui n'y figure pas.",
+    livrable: 'Un premier échange sur WhatsApp',
+  },
+  {
+    n: 2,
+    titre: 'Audit de votre activité',
+    duree: '1 à 2 semaines',
+    texte: "Nous venons observer comment vous travaillez aujourd'hui : vos documents, vos habitudes, ce qui vous fait perdre du temps. Cette étape détermine ce que le logiciel doit faire, et surtout ce qu'il n'a pas besoin de faire.",
+    livrable: 'Un cahier des charges chiffré',
+  },
+  {
+    n: 3,
+    titre: 'Contrat',
+    duree: '2 à 3 jours',
+    texte: "Nous signons un contrat qui fixe le périmètre, le prix, les délais, les conditions de maintenance et la propriété des données. Vous savez exactement ce que vous recevez avant que nous commencions.",
+    livrable: 'Un contrat signé des deux côtés',
+  },
+  {
+    n: 4,
+    titre: 'Développement',
+    duree: '4 à 10 semaines',
+    texte: "Nous développons par itérations et vous montrons une version fonctionnelle toutes les deux semaines. Vous corrigez le tir en cours de route, plutôt que de découvrir le résultat à la fin.",
+    livrable: 'Des versions intermédiaires testables',
+  },
+  {
+    n: 5,
+    titre: 'Déploiement et formation',
+    duree: '1 semaine',
+    texte: "Nous installons la solution, migrons vos données existantes et formons vos équipes. La bascule se fait progressivement : votre ancien système reste disponible le temps que tout le monde soit à l'aise.",
+    livrable: 'Le logiciel en service, vos équipes formées',
+  },
+  {
+    n: 6,
+    titre: 'Maintenance',
+    duree: 'Selon contrat',
+    texte: "Correction des anomalies, sauvegardes, évolutions. Les conditions et les délais d'intervention sont écrits dans le contrat, pas laissés à la bonne volonté.",
+    livrable: 'Un canal de support avec des délais fixés',
+  },
+];
+---
+
+<Base
+  titre="Processus"
+  description="Du choix du concept à la maintenance : les six étapes du travail de WindTech, avec les durées et les livrables de chacune."
+>
+  <section class="relative overflow-hidden px-6 pt-16 pb-12">
+    <div class="halo w-[500px] h-[500px] -top-40 left-1/2 -translate-x-1/2" aria-hidden="true"></div>
+    <div class="relative z-10 max-w-3xl mx-auto text-center">
+      <h1 class="reveler text-3xl md:text-5xl font-extrabold text-ink mb-4">
+        Du concept à <span class="texte-degrade">votre logiciel</span>
+      </h1>
+      <p class="reveler text-ink-muted leading-relaxed">
+        Six étapes, avec ce que vous recevez à chacune. Pas de zone d'ombre entre le premier
+        message et la mise en service.
+      </p>
+    </div>
+  </section>
+
+  <section class="px-6 pb-16" aria-labelledby="etapes">
+    <div class="max-w-3xl mx-auto">
+      <h2 id="etapes" class="sr-only">Les étapes</h2>
+      <ol class="space-y-4">
+        {etapes.map((e) => (
+          <li class="reveler carte p-6 md:p-8">
+            <div class="flex flex-wrap items-center gap-4 mb-4">
+              <span class="w-11 h-11 shrink-0 rounded-xl bg-brand-500/10 text-brand-600 dark:text-brand-400 flex items-center justify-center font-bold">
+                {e.n}
+              </span>
+              <h3 class="text-xl font-bold text-ink">{e.titre}</h3>
+              <span class="text-xs font-semibold px-3 py-1 rounded-full border border-hairline text-ink-muted">
+                {e.duree}
+              </span>
+            </div>
+            <p class="text-ink-muted text-sm leading-relaxed mb-4">{e.texte}</p>
+            <p class="flex items-start gap-2 text-sm">
+              <Icon name="check" class="w-4 h-4 shrink-0 text-vert mt-0.5" />
+              <span class="text-ink-soft"><span class="text-ink-muted">Vous recevez :</span> {e.livrable}</span>
+            </p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="px-6 pb-16">
+    <div class="max-w-3xl mx-auto border border-brand-500/20 bg-brand-500/5 rounded-2xl p-6 flex items-start gap-4">
+      <Icon name="shield-alert" class="w-5 h-5 shrink-0 text-brand-600 dark:text-brand-400 mt-0.5" />
+      <p class="text-ink-muted text-sm leading-relaxed">
+        <strong class="text-ink font-semibold">L'audit n'est pas une formalité.</strong>
+        C'est l'étape où nous vérifions que le projet est réalisable, et où nous vous le disons si
+        ce n'est pas le cas. Il vaut mieux perdre deux semaines d'audit qu'un budget entier sur un
+        logiciel qui ne correspond pas.
+      </p>
+    </div>
+  </section>
+
+  <section class="px-6 pb-24">
+    <div class="reveler max-w-4xl mx-auto bg-gradient-to-r from-brand-600/20 to-public-500/10 border border-brand-500/20 rounded-3xl p-10 text-center">
+      <h2 class="text-2xl md:text-3xl font-extrabold text-ink mb-4">Commençons par l'étape 1</h2>
+      <p class="text-ink-muted mb-8 max-w-xl mx-auto">
+        Décrivez-nous votre activité. Le premier échange ne vous engage à rien.
+      </p>
+      <LienWhatsApp
+        message="Bonjour WindTech, je voudrais démarrer la démarche. Voici mon activité :"
+        class="btn btn-whatsapp px-8 py-4"
+      >
+        Démarrer l'échange
+      </LienWhatsApp>
+    </div>
+  </section>
+</Base>

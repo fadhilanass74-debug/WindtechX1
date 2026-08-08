@@ -1,0 +1,70 @@
+---
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import BasculeTheme from './BasculeTheme.astro';
+import { nav } from '../data/site';
+
+const chemin = '/' + Astro.url.pathname.replace(/^\/|\/$/g, '');
+const actif = (href: string) =>
+  href === '/' ? chemin === '/' : chemin === href || chemin.startsWith(href + '/');
+---
+
+<header
+  class="sticky top-0 z-50 border-b border-hairline bg-surface/80 backdrop-blur-lg transition-theme"
+>
+  <nav
+    class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3.5"
+    aria-label="Navigation principale"
+  >
+    <a href="/" class="shrink-0" aria-label="WindTech, retour à l'accueil">
+      <Logo taille={28} />
+    </a>
+
+    <ul class="hidden items-center gap-7 text-sm font-medium text-ink-muted lg:flex">
+      {nav.map((item) => (
+        <li>
+          <a
+            href={item.href}
+            class="lien-nav"
+            aria-current={actif(item.href) ? 'page' : undefined}
+          >
+            {item.label}
+          </a>
+        </li>
+      ))}
+    </ul>
+
+    <div class="flex items-center gap-2">
+      <BasculeTheme />
+
+      <a href="/contact" class="btn btn-primaire hidden px-5 py-2.5 text-sm sm:inline-flex">
+        Nous contacter
+      </a>
+
+      <details class="group relative lg:hidden">
+        <summary
+          class="btn btn-fantome h-10 w-10 !rounded-xl !p-0 list-none [&::-webkit-details-marker]:hidden"
+          aria-label="Ouvrir le menu"
+        >
+          <Icon name="menu" class="h-[18px] w-[18px] group-open:hidden" />
+          <Icon name="x" class="hidden h-[18px] w-[18px] group-open:block" />
+        </summary>
+        <ul
+          class="absolute right-0 top-[calc(100%+0.6rem)] w-56 rounded-2xl border border-hairline bg-card p-2 shadow-forte"
+        >
+          {nav.map((item) => (
+            <li>
+              <a
+                href={item.href}
+                class="lien-nav block rounded-xl px-3.5 py-2.5 text-sm font-medium text-ink-muted hover:bg-surface-raised"
+                aria-current={actif(item.href) ? 'page' : undefined}
+              >
+                {item.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </details>
+    </div>
+  </nav>
+</header>

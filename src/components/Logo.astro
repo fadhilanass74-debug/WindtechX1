@@ -1,0 +1,33 @@
+---
+import logo from '../../public/logo-windtech.png';
+import { Image } from 'astro:assets';
+
+interface Props {
+  /** Hauteur en pixels du monogramme. */
+  taille?: number;
+  /** Afficher le mot « WindTech » à côté du monogramme. */
+  texte?: boolean;
+  class?: string;
+}
+
+const { taille = 30, texte = true, class: className = '' } = Astro.props;
+// Le monogramme est nettement plus large que haut : ratio relevé sur l'image.
+const largeur = Math.round(taille * (745 / 376));
+---
+
+<span class={`inline-flex items-center gap-2.5 ${className}`}>
+  <Image
+    src={logo}
+    alt=""
+    width={largeur}
+    height={taille}
+    densities={[1, 2]}
+    loading="eager"
+    class="shrink-0"
+  />
+  {texte && (
+    <span class="font-extrabold tracking-tight text-ink" style={`font-size:${taille * 0.62}px`}>
+      Wind<span class="text-brand-600 dark:text-brand-400">Tech</span>
+    </span>
+  )}
+</span>

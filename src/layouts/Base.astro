@@ -1,0 +1,94 @@
+---
+import '../styles/global.css';
+import interLatin from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
+import Entete from '../components/Entete.astro';
+import PiedDePage from '../components/PiedDePage.astro';
+import { site } from '../data/site';
+
+interface Props {
+  titre: string;
+  description: string;
+  schema?: Record<string, unknown>;
+  /** Retire les marges verticales du <main>, pour les pages qui gèrent leur propre pleine hauteur. */
+  pleinEcran?: boolean;
+}
+
+const { titre, description, schema, pleinEcran = false } = Astro.props;
+const canonique = new URL(Astro.url.pathname, Astro.site).href;
+const titreComplet = titre === site.name ? `${site.name} — ${site.tagline}` : `${titre} | ${site.name}`;
+
+const organisation = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: site.name,
+  description: site.tagline,
+  url: Astro.site?.href,
+  logo: new URL('/icone-512.png', Astro.site).href,
+  telephone: `+${site.whatsappNumber}`,
+  address: { '@type': 'PostalAddress', addressLocality: 'Douala', addressCountry: 'CM' },
+  founder: site.founders.map((name) => ({ '@type': 'Person', name })),
+};
+---
+
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titreComplet}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonique} />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={titreComplet} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonique} />
+    <meta property="og:image" content={new URL('/icone-512.png', Astro.site).href} />
+    <meta property="og:locale" content="fr_CM" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="icon" href="/favicon.png" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="preload" href={interLatin} as="font" type="font/woff2" crossorigin />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#08090c" media="(prefers-color-scheme: dark)" />
+
+    <script type="application/ld+json" set:html={JSON.stringify(organisation)} />
+    {schema && <script type="application/ld+json" set:html={JSON.stringify(schema)} />}
+
+    {/*
+      Anti-scintillement. Doit rester en ligne et avant tout rendu : sinon la
+      page s'affiche en clair une fraction de seconde avant de basculer en
+      sombre, ce qui pique les yeux la nuit.
+      Le thème clair est le défaut demandé ; seul un choix explicite du
+      visiteur, mémorisé, active le sombre.
+    */}
+    <script is:inline>
+      (() => {
+        try {
+          if (localStorage.getItem('windtech:theme') === 'dark') {
+            document.documentElement.classList.add('dark');
+            document.documentElement.style.colorScheme = 'dark';
+          }
+        } catch {}
+      })();
+    </script>
+  </head>
+
+  <body class="bg-surface text-ink-soft antialiased font-sans">
+    <a
+      href="#contenu"
+      class="sr-only focus:not-sr-only focus:fixed focus:z-[70] focus:top-3 focus:left-3 focus:bg-brand-600 focus:text-white focus:px-4 focus:py-2.5 focus:rounded-xl focus:text-sm focus:font-semibold"
+    >
+      Aller au contenu
+    </a>
+
+    <Entete />
+    <main id="contenu" class={pleinEcran ? '' : ''}>
+      <slot />
+    </main>
+    <PiedDePage />
+  </body>
+</html>

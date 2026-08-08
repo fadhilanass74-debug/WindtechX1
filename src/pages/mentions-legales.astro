@@ -1,0 +1,90 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+
+const sections = [
+  {
+    titre: 'Éditeur du site',
+    corps: [
+      `Ce site est édité par le collectif ${site.name}, porté par ${site.founders[0]} et ${site.founders[1]}, étudiants en licence de génie logiciel à l'${site.school}.`,
+      `Contact : ${site.phoneDisplay} — ${site.city}.`,
+    ],
+  },
+  {
+    titre: 'Nature des solutions présentées (modèle MVP)',
+    corps: [
+      "Les produits, applications et démonstrations présentés sur ce site sont des produits minimums viables (MVP) et des prototypes technologiques visant à illustrer notre savoir-faire technique.",
+      "Aucune version accessible en ligne ne constitue un logiciel prêt à l'emploi commercial. Les descriptions figurant au catalogue décrivent un socle de départ, destiné à être adapté.",
+    ],
+  },
+  {
+    titre: 'Développement sur mesure et contractualisation',
+    corps: [
+      "Le produit final et fonctionnel destiné à une PME ou à un client n'est développé, configuré et déployé qu'après une phase d'audit, la signature d'un contrat formel et la validation d'un cahier des charges spécifique.",
+      "WindTech conçoit la solution finale exclusivement sur la base des besoins validés lors de la signature dudit contrat. Aucune fonctionnalité présentée sur ce site ne constitue un engagement contractuel en dehors de ce cadre.",
+    ],
+  },
+  {
+    titre: 'Limitation de responsabilité durant la phase de démonstration',
+    corps: [
+      "L'utilisation ou le test des prototypes présents sur ce site se fait aux risques de l'utilisateur.",
+      "WindTech décline toute responsabilité en cas de bug, de perte de données ou de dysfonctionnement survenant sur ces versions de démonstration.",
+    ],
+  },
+  {
+    titre: 'Responsabilité après déploiement contractuel',
+    corps: [
+      "Une fois le produit final livré conformément au contrat, la responsabilité de WindTech est strictement encadrée par les clauses de maintenance et de garantie stipulées dans ledit contrat.",
+    ],
+  },
+  {
+    titre: 'Données transmises via le formulaire de contact',
+    corps: [
+      "Les informations que vous saisissez dans le formulaire de contact (nom, numéro, activité, message) sont enregistrées dans le seul but de traiter votre demande et de vous recontacter.",
+      "Elles ne sont ni revendues, ni cédées à des tiers. Vous pouvez demander leur suppression à tout moment en nous écrivant.",
+    ],
+  },
+  {
+    titre: 'Propriété intellectuelle',
+    corps: [
+      "Les textes, la charte graphique et le code de ce site sont la propriété de WindTech. Les conditions de propriété du code livré à un client sont définies au contrat.",
+    ],
+  },
+  {
+    titre: 'Droit applicable et litiges',
+    corps: [
+      "Tout litige lié à l'utilisation de ce site ou à l'exécution des contrats commerciaux est soumis au droit camerounais.",
+      "À défaut de résolution à l'amiable, les tribunaux compétents de Douala seront seuls saisis.",
+    ],
+  },
+];
+---
+
+<Base
+  titre="Mentions légales"
+  description="Mentions légales et décharge juridique de WindTech : nature des MVP présentés, contractualisation, responsabilité et droit applicable."
+>
+  <section class="px-6 pt-16 pb-24">
+    <div class="max-w-3xl mx-auto">
+      <h1 class="text-3xl md:text-4xl font-extrabold text-ink mb-3">Mentions légales</h1>
+      <p class="text-ink-muted text-sm mb-12">
+        Décharge juridique applicable à l'ensemble du site et des démonstrations qui y figurent.
+      </p>
+
+      <ol class="space-y-10">
+        {sections.map((s, i) => (
+          <li>
+            <h2 class="text-xl font-bold text-ink mb-4">
+              <span class="text-brand-600 dark:text-brand-400">{i + 1}.</span> {s.titre}
+            </h2>
+            <div class="space-y-3">
+              {s.corps.map((p) => (
+                <p class="text-ink-muted text-sm leading-relaxed">{p}</p>
+              ))}
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+</Base>

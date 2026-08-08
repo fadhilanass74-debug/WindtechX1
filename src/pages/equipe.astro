@@ -1,0 +1,110 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import LienWhatsApp from '../components/LienWhatsApp.astro';
+import { site } from '../data/site';
+
+const membres = [
+  {
+    nom: 'Anass Fadhil',
+    role: 'Co-fondateur, Tech Lead',
+    focus: 'Architecture backend, bases de données, déploiement',
+    icon: 'code-2',
+  },
+  {
+    nom: 'Fabiola Gladice',
+    role: 'Co-fondatrice, Tech Lead',
+    focus: 'Modélisation, algorithmes, aide à la décision',
+    icon: 'sigma',
+  },
+];
+
+const valeurs = [
+  { icon: 'users', titre: 'On code pour des gens qu\u2019on connait', texte: 'Nos utilisateurs tiennent des boutiques, des restaurants et des salons a Douala. On travaille avec eux, pas pour un persona.' },
+  { icon: 'shield-alert', titre: 'On dit ce qu\u2019on sait faire', texte: 'Si un besoin sort de notre perimetre, on le dit avant le contrat, pas apres la livraison.' },
+  { icon: 'rocket', titre: 'On livre petit et souvent', texte: 'Une premiere version utile en quelques semaines, puis des ajouts valides avec vous.' },
+];
+---
+
+<Base
+  titre="Notre équipe"
+  description="WindTech est porté par deux étudiants en licence de génie logiciel à l'IUT de Douala, spécialisés en architecture logicielle et mathématiques appliquées."
+>
+  <section class="relative overflow-hidden px-6 pt-16 pb-12">
+    <div class="halo w-[500px] h-[500px] -top-40 left-1/2 -translate-x-1/2" aria-hidden="true"></div>
+    <div class="relative z-10 max-w-3xl mx-auto text-center">
+      <h1 class="reveler text-3xl md:text-5xl font-extrabold text-ink mb-4">
+        Deux personnes, <span class="texte-degrade">un engagement</span>
+      </h1>
+      <p class="reveler text-ink-muted leading-relaxed">
+        WindTech n'est pas une agence anonyme. Vous savez qui écrit votre logiciel, et vous
+        échangez directement avec cette personne.
+      </p>
+    </div>
+  </section>
+
+  <section class="px-6 pb-16" aria-labelledby="fondateurs">
+    <div class="max-w-4xl mx-auto">
+      <h2 id="fondateurs" class="sr-only">Les fondateurs</h2>
+      <ul class="grid sm:grid-cols-2 gap-6">
+        {membres.map((m) => (
+          <li class="reveler carte-interactive carte p-8">
+            <span class="w-14 h-14 rounded-2xl bg-brand-500/10 text-brand-600 dark:text-brand-400 flex items-center justify-center mb-5">
+              <Icon name={m.icon} class="w-7 h-7" />
+            </span>
+            <h3 class="text-xl font-bold text-ink">{m.nom}</h3>
+            <p class="text-brand-600 dark:text-brand-400/90 text-sm font-medium mt-1 mb-4">{m.role}</p>
+            <p class="text-ink-muted text-sm leading-relaxed">{m.focus}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="px-6 pb-16" aria-labelledby="formation">
+    <div class="max-w-4xl mx-auto carte p-8">
+      <h2 id="formation" class="text-xl font-extrabold text-ink mb-4 flex items-center gap-3">
+        <Icon name="graduation-cap" class="w-6 h-6 text-vert" />
+        Notre formation
+      </h2>
+      <p class="text-ink-muted leading-relaxed mb-4">
+        Nous sommes tous deux en licence de génie logiciel à l'{site.school}. Cette formation nous
+        donne le socle sur lequel repose notre travail : conception logicielle, bases de données,
+        réseaux, et mathématiques appliquées.
+      </p>
+      <p class="text-ink-muted leading-relaxed">
+        Nous sommes étudiants, et nous le disons ouvertement. Cela signifie des tarifs accessibles
+        et une disponibilité réelle. Cela signifie aussi que nous choisissons nos engagements
+        avec prudence, pour tenir ce que nous promettons.
+      </p>
+    </div>
+  </section>
+
+  <section class="px-6 pb-16" aria-labelledby="valeurs">
+    <div class="max-w-4xl mx-auto">
+      <h2 id="valeurs" class="text-2xl font-extrabold text-ink mb-8">Comment nous travaillons</h2>
+      <ul class="grid md:grid-cols-3 gap-6">
+        {valeurs.map((v) => (
+          <li class="reveler carte p-6">
+            <Icon name={v.icon} class="w-7 h-7 text-brand-600 dark:text-brand-400 mb-4" />
+            <h3 class="text-ink font-semibold mb-2">{v.titre}</h3>
+            <p class="text-ink-muted text-sm leading-relaxed">{v.texte}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="px-6 pb-24">
+    <div class="reveler max-w-4xl mx-auto bg-gradient-to-r from-brand-600/20 to-public-500/10 border border-brand-500/20 rounded-3xl p-10 text-center">
+      <h2 class="text-2xl md:text-3xl font-extrabold text-ink mb-4">Une question sur notre façon de travailler ?</h2>
+      <p class="text-ink-muted mb-8 max-w-xl mx-auto">Écrivez-nous, nous répondons nous-mêmes.</p>
+      <LienWhatsApp
+        message="Bonjour WindTech, j'ai une question sur votre équipe et votre façon de travailler."
+        class="btn btn-whatsapp px-8 py-4"
+      >
+        Nous écrire
+      </LienWhatsApp>
+    </div>
+  </section>
+</Base>

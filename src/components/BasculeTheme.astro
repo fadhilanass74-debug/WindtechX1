@@ -1,0 +1,44 @@
+---
+import Icon from './Icon.astro';
+---
+
+<button
+  type="button"
+  id="bascule-theme"
+  class="btn btn-fantome h-10 w-10 !rounded-xl !p-0 transition-theme"
+  aria-label="Changer de thème"
+  title="Changer de thème"
+>
+  <!-- Une seule des deux icônes est visible : celle du thème vers lequel on ira. -->
+  <Icon name="moon" class="w-[18px] h-[18px] dark:hidden" />
+  <Icon name="sun" class="w-[18px] h-[18px] hidden dark:block" />
+  <span class="sr-only" id="etat-theme">Thème clair actif</span>
+</button>
+
+<script is:inline>
+  (() => {
+    const bouton = document.getElementById('bascule-theme');
+    const etat = document.getElementById('etat-theme');
+    if (!bouton) return;
+
+    const appliquer = (mode) => {
+      document.documentElement.classList.toggle('dark', mode === 'dark');
+      document.documentElement.style.colorScheme = mode;
+      if (etat) {
+        etat.textContent = mode === 'dark' ? 'Thème sombre actif' : 'Thème clair actif';
+      }
+      bouton.setAttribute('aria-pressed', String(mode === 'dark'));
+    };
+
+    appliquer(document.documentElement.classList.contains('dark') ? 'dark' : 'light');
+
+    bouton.addEventListener('click', () => {
+      const suivant = document.documentElement.classList.contains('dark') ? 'light' : 'dark';
+      appliquer(suivant);
+      // Le choix explicite du visiteur prime et se conserve d'une page à l'autre.
+      try {
+        localStorage.setItem('windtech:theme', suivant);
+      } catch {}
+    });
+  })();
+</script>

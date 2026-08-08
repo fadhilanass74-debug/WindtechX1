@@ -1,0 +1,22 @@
+---
+import Icon from './Icon.astro';
+import { waLink } from '../data/site';
+
+interface Props {
+  message: string;
+  class?: string;
+  icon?: boolean;
+}
+
+const { message, class: className = '', icon = true } = Astro.props;
+---
+
+<a
+  href={waLink(message)}
+  target="_blank"
+  rel="noopener"
+  class={className}
+>
+  {icon && <Icon name="message-circle" class="w-5 h-5 shrink-0" />}
+  <slot />
+</a>
